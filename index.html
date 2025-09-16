@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Список студентів</title>
+  <style>
+    table {
+  background-color: #f9f9f9;
+  font-family: Tymes 'Times New Roman', Times, serif;
+}
+tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 300px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 8px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Список студентів</h1>
+
+  <input type="text" id="searchInput" placeholder="Введіть текст або число для пошуку">
+  <button onclick="search()">Пошук</button>
+  <button onclick="clearSearch()">Очистити</button>
+
+  <table id="studentsTable">
+    <thead>
+      <tr>
+        <th>Ім'я</th>
+        <th>Прізвище</th>
+        <th>Рік народження</th>
+        <th>Бали</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Давид</td>
+        <td>Шевченко</td>
+        <td>2005</td>
+        <td>65</td>
+      </tr>
+      <tr>
+        <td>Таїсія</td>
+        <td>Мартинюк</td>
+        <td>2006</td>
+        <td>90</td>
+      </tr>
+      <tr>
+        <td>Марина</td>
+        <td>Литвин</td>
+        <td>2006</td>
+        <td>95</td>
+      </tr>
+      <tr>
+        <td>Андрій</td>
+        <td>Коваленко</td>
+        <td>2005</td>
+        <td>80</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+     function search() {
+    const input = document.getElementById('searchInput').value.trim().toLowerCase();
+    const rows = document.querySelectorAll('#studentsTable tbody tr');
+
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      const name = cells[0].textContent.toLowerCase();
+      const surname = cells[1].textContent.toLowerCase();
+      const birthYear = cells[2].textContent.toLowerCase(); 
+      const score = cells[3].textContent.toLowerCase();     
+
+     
+      const match =
+        name.includes(input) ||
+        surname.includes(input) ||
+        birthYear.includes(input) ||
+        score.includes(input);
+
+     
+      row.style.display = match ? '' : 'none';
+    });
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    search();
+  }
+    </script>
+
+</body>
+</html>
